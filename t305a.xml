@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest>
+
+  <remote name="onn-dev" fetch="https://github.com/onn-dev/" revision="refs/heads/lineage-24.0" />
+
+  <!-- Device -->
+  <project path="device/onn/t305a" name="android_device_onn_t305a" remote="onn-dev" />
+  <project path="vendor/onn/t305a" name="android_vendor_onn_t305a" remote="onn-dev" />
+
+  <!-- Kernel -->
+  <project path="kernel/onn/sm6225" name="android_kernel_onn_sm6225" remote="onn-dev" clone-depth="1" />
+  <project path="kernel/onn/sm6225-devicetrees" name="android_kernel_onn_sm6225-devicetrees" remote="onn-dev" />
+  <project path="kernel/onn/sm6225-modules" name="android_kernel_onn_sm6225-modules" remote="onn-dev" />
+
+  <!-- Qualcomm common, with the sm8250-5.15 soong namespace guard -->
+  <remove-project name="LineageOS/android_hardware_qcom-caf_common" />
+  <project path="hardware/qcom-caf/common" name="android_hardware_qcom-caf_common" remote="onn-dev" groups="qcom">
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250-5.15/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+  </project>
+
+  <!-- sm8250-5.15 audio, from sm8450 -->
+  <project path="hardware/qcom-caf/sm8250-5.15/audio/agm" name="LineageOS/android_vendor_qcom_opensource_agm" groups="qcom" revision="lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8250-5.15/audio/graphservices" name="LineageOS/android_vendor_qcom_opensource_audioreach-graphservices" groups="qcom" revision="lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8250-5.15/audio/pal" name="LineageOS/android_vendor_qcom_opensource_arpal-lx" groups="qcom" revision="lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8250-5.15/audio/primary-hal" name="LineageOS/android_hardware_qcom_audio-ar" groups="qcom" revision="lineage-24.0-caf-sm8450" />
+
+  <!-- sm8250-5.15 data-ipa-cfg-mgr, from sm8450 -->
+  <project path="hardware/qcom-caf/sm8250-5.15/data-ipa-cfg-mgr" name="LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr" groups="qcom" revision="lineage-24.0-caf-sm8450" />
+
+  <!-- sm8250-5.15 display -->
+  <project path="hardware/qcom-caf/sm8250-5.15/display" name="android_hardware_qcom_display" remote="onn-dev" groups="qcom" revision="lineage-24.0-caf-sm8250-5.15" />
+
+</manifest>
